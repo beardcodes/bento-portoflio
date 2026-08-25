@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "beardcodes — full-stack engineer",
+  title: "beardnetworks — full-stack engineer",
   description: "Bento portfolio: selected work, GitHub activity, and contact.",
 };
 

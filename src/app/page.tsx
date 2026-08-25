@@ -15,7 +15,7 @@ import { TextAnimate } from "@/components/ui/text-animate"
 
 // ---- edit me -------------------------------------------------------------
 const PROFILE = {
-  name: "beardcodes",
+  name: "beardnetworks",
   role: "Full-stack engineer",
   location: "Remote",
   tagline:
@@ -43,16 +43,16 @@ const PROJECTS = [
     href: "https://github.com/beardcodes",
   },
   {
-    heading: "Project Two",
-    description: "Swap this tile for real work — title, one line, a link.",
-    imageUrl: "/projects/two.svg",
-    href: "https://github.com/beardcodes",
+    heading: "BankConvert",
+    description: "SaaS that turns bank statement PDFs into clean CSV/Excel.",
+    imageUrl: "/projects/bankconvert.svg",
+    href: "https://bankconvert.org",
   },
   {
-    heading: "Project Three",
-    description: "Placeholder art lives in /public/projects.",
-    imageUrl: "/projects/three.svg",
-    href: "https://github.com/beardcodes",
+    heading: "KitaPhone",
+    description: "SaaS phone system — numbers, routing, and call handling.",
+    imageUrl: "/projects/kitaphone.svg",
+    href: "https://kitaphone.com",
   },
 ]
 

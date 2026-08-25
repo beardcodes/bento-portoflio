@@ -29,7 +29,7 @@ const SECTIONS = [
 
 const LINKS = [
   { id: "github", label: "GitHub", icon: GithubIcon, href: "https://github.com/beardcodes" },
-  { id: "x", label: "X", icon: XIcon, href: "https://x.com/beardcodes" },
+  { id: "x", label: "X", icon: XIcon, href: "https://x.com/elquaraoui" },
   { id: "mail", label: "Email", icon: Mail, href: "mailto:beardnetworks@gmail.com" },
 ] as const
 
