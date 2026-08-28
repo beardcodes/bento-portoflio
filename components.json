@@ -20,6 +20,15 @@
   },
   "registries": {
     "@componentry": "https://componentry.dev/r/{name}.json",
-    "@beui": "https://beui.dev/r/{name}.json"
+    "@beui": "https://beui.dev/r/{name}.json",
+    "@efferd": {
+      "url": "https://efferd.com/r/{style}/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${EFFERD_REGISTRY_TOKEN}"
+      }
+    },
+    "@kokonutui": "https://kokonutui.com/r/{name}.json",
+    "@grootstudio": "https://grootstudio.vercel.app/r/{name}.json",
+    "@shadcn-space": "https://shadcnspace.com/r/{name}.json"
   }
 }
