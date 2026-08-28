@@ -8,7 +8,7 @@ import { GithubCalendar } from "@/components/grootstudio/github-calendar"
 // ---- edit me -------------------------------------------------------------
 const PROFILE = {
   name: "Zakarya El Quaroui",
-  tagline: "Indie hacker · DevOps & self-hosting. I build stuff online and write on LinkedIn",
+  tagline: "I build stuff online and write on LinkedIn",
   // ponytail: initials monogram until there's a real photo — drop a file in
   // /public and set this to "/avatar.jpg"
   photo: "",
