@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import AppleDock from "@/components/shadcn-space/apple-dock/apple-dock-02"
 import { GithubCalendar } from "@/components/grootstudio/github-calendar"
+import { BlogsSection } from "@/components/blogs-section"
 
 // ---- edit me -------------------------------------------------------------
 const PROFILE = {
@@ -87,6 +88,31 @@ const ARTICLES = [
     blurb: "What building BankConvert taught me about small weekly improvements.",
     tag: "Indie hacking",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7484179571895017472/",
+  },
+  // ponytail: dummy rows so the section has weight — delete as real posts land
+  {
+    title: "Shipping on a laptop from Kuala Lumpur",
+    blurb: "The unglamorous logistics of running infra from a timezone nobody shares.",
+    tag: "Placeholder",
+    href: "#",
+  },
+  {
+    title: "Kubernetes for one person",
+    blurb: "Yes it is overkill. Here is why I keep it anyway.",
+    tag: "Placeholder",
+    href: "#",
+  },
+  {
+    title: "PDFs are a hostile format",
+    blurb: "Notes from parsing a few thousand bank statements.",
+    tag: "Placeholder",
+    href: "#",
+  },
+  {
+    title: "Charging money on day one",
+    blurb: "The free tier that never converted, and what replaced it.",
+    tag: "Placeholder",
+    href: "#",
   },
 ]
 // --------------------------------------------------------------------------
@@ -176,7 +202,13 @@ export default function Home() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-medium">{project.name}</h3>
-                    <span className="rounded-full border border-accent/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-accent">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-accent">
+                      {project.status === "Live" && (
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        </span>
+                      )}
                       {project.status}
                     </span>
                   </div>
@@ -244,27 +276,7 @@ export default function Home() {
 
         {/* ---- articles ------------------------------------------------ */}
         <Section id="articles" title="Articles">
-          <div className="divide-y divide-border border-y border-border">
-            {ARTICLES.map((article) => (
-              <a
-                key={article.title}
-                href={article.href}
-                rel="noopener noreferrer"
-                target="_blank"
-                className="flex items-start justify-between gap-6 py-5 transition-colors hover:bg-muted/50"
-              >
-                <div>
-                  <h3 className="font-medium">{article.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {article.blurb}
-                  </p>
-                </div>
-                <span className="shrink-0 pt-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  {article.tag}
-                </span>
-              </a>
-            ))}
-          </div>
+          <BlogsSection items={ARTICLES} />
         </Section>
 
         {/* ---- contact -------------------------------------------------- */}
