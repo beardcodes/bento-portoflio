@@ -773,4 +773,228 @@ You do not necessarily need more time.
 
 You need to keep using the time you already have.`,
   },
+  {
+    slug: "how-kitaphone-turns-a-browser-tab-into-a-phone-line",
+    title: "How KitaPhone Turns a Browser Tab Into a Phone Line",
+    description:
+      "A plain-English look at how KitaPhone connects a call from a browser to a real mobile or landline abroad, using WebRTC, Twilio and the traditional phone network.",
+    tag: "Building",
+    date: "2026-10-25",
+    body: `When people try [KitaPhone](https://kitaphone.com) for the first time, the most common reaction is a question:
+
+"Wait, how does the other person get the call if they don't have the app?"
+
+It is a fair question.
+
+Most of the calling apps we use every day only work when both people have the same app installed. WhatsApp calls WhatsApp. FaceTime calls FaceTime.
+
+KitaPhone works differently.
+
+**You call from a browser. The person you are calling picks up a normal phone.**
+
+They need no app, no account and no internet connection. Just their phone.
+
+Here is roughly how that works.
+
+## Two Different Worlds
+
+A KitaPhone call connects two networks that were never designed with each other in mind.
+
+On one side is the internet. Your browser, your microphone, your Wi-Fi.
+
+On the other side is the traditional phone network. Mobile carriers, landlines, country codes and the infrastructure that has been routing phone calls for decades.
+
+The whole product is essentially a bridge between those two worlds.
+
+## Step One: Your Browser Becomes the Phone
+
+Modern browsers ship with a technology called **WebRTC**.
+
+WebRTC lets a web page capture audio from your microphone and stream it in real time, with no plugin and nothing to install.
+
+That is the reason KitaPhone can live in a browser tab.
+
+When you press call, the browser asks for microphone permission, opens a real-time audio connection and starts streaming your voice.
+
+This is also where most first-call problems happen. A blocked microphone permission, the wrong input device or a headset that is not connected.
+
+That is why KitaPhone includes a [microphone test](https://kitaphone.com/tools/microphone-test). Checking your audio before an important call is much less stressful than discovering the problem when someone answers.
+
+## Step Two: Handing the Call to the Phone Network
+
+Your browser cannot dial a phone number directly.
+
+Something has to take the audio coming from the internet and place a real call on the phone network.
+
+For KitaPhone, that layer is **Twilio**.
+
+Twilio takes the internet audio and connects it to carriers around the world, who route the call to the mobile or landline you dialled.
+
+To the person receiving it, the call looks like any other incoming phone call.
+
+This is one of the clearest examples of a lesson I keep relearning as a solo builder:
+
+**You do not need to build every layer yourself.**
+
+I am not going to negotiate with telecom carriers in 180 destinations. Twilio already does that. My job is to make the experience on top of it simple.
+
+## Step Three: Paying for the Minutes
+
+Phone calls cost money because carriers charge to complete them.
+
+Rates depend on the destination and on whether you are calling a mobile or a landline, which is why KitaPhone has a [public rates page](https://kitaphone.com/rates) and per-country pages, such as [calling the United Arab Emirates](https://kitaphone.com/call/united-arab-emirates).
+
+Payments go through **Stripe**, which handles cards securely so KitaPhone never has to.
+
+I wrote separately about [why KitaPhone uses credits instead of a subscription](/blog/why-kitaphone-uses-credits-not-a-subscription).
+
+## What the User Actually Sees
+
+All of that complexity collapses into three steps:
+
+Sign up with an email.
+
+Add credits.
+
+Call from the browser.
+
+That gap between what happens underneath and what the user sees is, in my opinion, where most of the product work happens.
+
+WebRTC, Twilio and Stripe are excellent building blocks. None of them, on their own, is a product someone can use in thirty seconds.
+
+## The Trade-Offs
+
+Browser calling is not perfect for every situation, and I think it is worth being honest about that.
+
+Call quality depends on your internet connection. A weak hotel Wi-Fi signal will affect the call.
+
+You need a device with a working microphone.
+
+And because the call travels across two networks, there are more places where something can go wrong than with a normal phone call.
+
+What you get in return is a phone that works anywhere you have a browser. No SIM swap, no roaming package and no extra app.
+
+For a lot of people calling family, banks, government offices or businesses abroad, that is a trade worth making.
+
+## Why Explaining This Matters
+
+Writing this article reminded me that explaining how a product works is part of building trust.
+
+If someone is going to call their bank or their family through a product built by one person in Kuala Lumpur, they deserve to understand what is happening behind the call button.
+
+If you want to see it working, [your first call on KitaPhone is free](https://kitaphone.com).`,
+  },
+  {
+    slug: "why-kitaphone-uses-credits-not-a-subscription",
+    title: "Why KitaPhone Uses Pay-As-You-Go Credits Instead of a Subscription",
+    description:
+      "Why I chose credits that never expire over a monthly subscription for KitaPhone, and what that decision says about who the product is for.",
+    tag: "Building",
+    date: "2026-10-25",
+    body: `Almost every SaaS pricing guide gives the same advice:
+
+Charge a monthly subscription.
+
+Recurring revenue is predictable. Investors like it. It makes the business easier to plan.
+
+For [KitaPhone](https://kitaphone.com), I decided not to do that.
+
+KitaPhone uses **pay-as-you-go credits**. There are no subscriptions and no recurring fees, and credits never expire.
+
+Here is why.
+
+## Start With How People Actually Call Abroad
+
+Most people do not make international calls every day.
+
+They call when something happens.
+
+A bank account needs sorting out.
+
+A government office only accepts phone calls.
+
+A relative's birthday.
+
+A delivery company abroad.
+
+A booking that needs confirming.
+
+That kind of usage is irregular. Some months you might make ten calls. Other months you might make none.
+
+A subscription assumes steady use. For irregular use, it mostly means paying for months you did not need.
+
+**I wanted the pricing to match the way people actually use the product.**
+
+## Credits That Never Expire
+
+A lot of calling services sell credit that expires after a certain period.
+
+From the business side, I understand why. Unused, expired balance is revenue.
+
+From the customer side, it feels like a penalty for not calling enough.
+
+Making KitaPhone credits non-expiring was one of the easiest decisions in the whole product. If you top up today and only need to call again in six months, your balance is still there.
+
+That costs me some short-term revenue.
+
+I think it buys something more valuable: people trusting the product enough to come back.
+
+## Lowering the Barrier to the First Call
+
+The hardest part of any product is the first use.
+
+So I tried to remove as much friction as possible before someone can hear for themselves whether it works:
+
+Sign up with an email address, with no phone verification.
+
+No card required to start.
+
+**The first call is free.**
+
+Asking for a card or a subscription before someone has made a single call is asking them to trust a product they have never used.
+
+A free first call reverses that. The product has to earn the payment.
+
+## Transparent Rates
+
+With pay-as-you-go pricing, customers need to know what a call will cost before they make it.
+
+That is why rates are public on the [KitaPhone rates page](https://kitaphone.com/rates), per destination and split between mobile and landline, along with dedicated pages for popular countries.
+
+No bundles to decode. No "unlimited" plan with a fair-use policy hidden somewhere.
+
+You see the per-minute rate, and you pay for the minutes you use.
+
+For people who call regularly, there is optional auto top-up, so the balance does not run out mid-month. It is opt-in, not the default.
+
+## What This Costs the Business
+
+This model has real downsides, and I knew them when I chose it.
+
+Revenue is less predictable than a subscription.
+
+Customers who only call once a year are hard to plan around.
+
+There is no monthly recurring revenue number to look at.
+
+But I think the alternative would have created a worse product for the people I am actually building for: travellers, expats, digital nomads and anyone who occasionally needs to reach a phone number in another country.
+
+A subscription would have been easier for me.
+
+Credits are easier for them.
+
+## The Broader Lesson
+
+Pricing is not only a finance decision.
+
+It is part of the product.
+
+It tells customers who the product is for and how much the business trusts them.
+
+For KitaPhone, the pricing says something simple:
+
+**Pay for what you use, keep what you do not, and try it before you pay anything.**
+
+If you need to call someone abroad, [you can try your first call free](https://kitaphone.com).`,
+  },
 ]

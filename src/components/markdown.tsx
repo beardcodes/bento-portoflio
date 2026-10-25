@@ -1,15 +1,28 @@
 // ponytail: 30-line renderer instead of a markdown dep — articles only use
-// `## heading`, `> quote`, `**bold**` and blank-line paragraphs.
+// `## heading`, `> quote`, `**bold**`, `[text](url)` and blank-line paragraphs.
 function inline(text: string) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i} className="font-semibold text-foreground">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    )
-  )
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-foreground">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+    if (link) {
+      return (
+        <a
+          key={i}
+          className="text-foreground underline underline-offset-4 hover:text-muted-foreground"
+          href={link[2]}
+        >
+          {link[1]}
+        </a>
+      )
+    }
+    return part
+  })
 }
 
 export function Markdown({ body }: { body: string }) {
