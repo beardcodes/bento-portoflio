@@ -5,7 +5,13 @@ import { cn } from "@/lib/utils";
 export function BlogsSection({
 	items,
 }: {
-	items: { title: string; blurb: string; tag: string; href: string }[];
+	items: {
+		title: string;
+		blurb: string;
+		tag: string;
+		href: string;
+		external?: boolean;
+	}[];
 }) {
 	return (
 		<div className="divide-y divide-border border-y border-border">
@@ -16,8 +22,8 @@ export function BlogsSection({
 						date={item.tag}
 						description={item.blurb}
 						href={item.href}
-						rel="noopener noreferrer"
-						target="_blank"
+						rel={item.external ? "noopener noreferrer" : undefined}
+						target={item.external ? "_blank" : undefined}
 					/>
 			))}
 		</div>
@@ -43,11 +49,9 @@ function BlogCard({
 			)}
 			{...props}
 		>
-			<div className="relative flex items-end justify-center gap-2">
-				<h3 className="whitespace-nowrap font-medium">
-					{title}
-				</h3>
-				<span className="mb-[7px] w-full border-b border-dashed border-border" />
+			<div className="relative flex flex-wrap items-end gap-x-2 gap-y-1">
+				<h3 className="min-w-0 font-medium">{title}</h3>
+				<span className="mb-[7px] hidden min-w-8 flex-1 border-b border-dashed border-border sm:block" />
 				<span className="shrink-0 whitespace-nowrap font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
 					{date}
 				</span>

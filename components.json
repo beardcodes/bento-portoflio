@@ -29,6 +29,7 @@
     },
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
     "@grootstudio": "https://grootstudio.vercel.app/r/{name}.json",
-    "@shadcn-space": "https://shadcnspace.com/r/{name}.json"
+    "@shadcn-space": "https://shadcnspace.com/r/{name}.json",
+    "@icons0": "https://icons0.dev/r/{name}.json"
   }
 }

@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Zakarya El Quaroui- full-stack engineer",
+  metadataBase: new URL("https://zakaryaelq.com"),
+  title: "Zakarya El Quaroui - full-stack engineer",
   description: "Projects, experience, writing, and contact.",
 };
 

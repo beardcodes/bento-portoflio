@@ -5,11 +5,17 @@ import { ArrowUpRight } from "lucide-react"
 import AppleDock from "@/components/shadcn-space/apple-dock/apple-dock-02"
 import { GithubCalendar } from "@/components/grootstudio/github-calendar"
 import { BlogsSection } from "@/components/blogs-section"
+import { ARTICLES as POSTS } from "@/content/articles"
+import { FlagMy4x3 } from "@/components/icons/flag/my-4x3"
+import { SimpleIconsGithub } from "@/components/icons/simple-icons/github"
+import { SimpleIconsLinkedin } from "@/components/icons/simple-icons/linkedin"
+import { SimpleIconsX } from "@/components/icons/simple-icons/x"
 
 // ---- edit me -------------------------------------------------------------
 const PROFILE = {
   name: "Zakarya El Quaroui",
   tagline: "I build stuff online and write on LinkedIn",
+  location: "Currently living in Malaysia",
   photo: "/profile-pic.jpg",
   stat: "1,815 followers on LinkedIn",
   email: "beardnetworks@gmail.com",
@@ -31,7 +37,7 @@ const PROJECTS = [
     name: "KitaPhone",
     status: "Live",
     description:
-      "SaaS phone system — numbers, call routing, and call handling for small teams.",
+      "Browser-based international calling — no app, no SIM, just open and call.",
     metric: "Building",
     href: "https://kitaphone.com",
   },
@@ -77,42 +83,25 @@ const EXPERIENCE = [
 
 
 const ARTICLES = [
+  ...POSTS.map((post) => ({
+    title: post.title,
+    blurb: post.description,
+    tag: post.tag,
+    href: `/blog/${post.slug}`,
+  })),
   {
     title: "Skype is gone. The need for international calling isn't.",
     blurb: "Why I started building KitaPhone from Malaysia.",
-    tag: "Building",
+    tag: "LinkedIn",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7497914878913966082/",
+    external: true,
   },
   {
     title: "Progress rarely looks dramatic",
     blurb: "What building BankConvert taught me about small weekly improvements.",
-    tag: "Indie hacking",
+    tag: "LinkedIn",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7484179571895017472/",
-  },
-  // ponytail: dummy rows so the section has weight — delete as real posts land
-  {
-    title: "Shipping on a laptop from Kuala Lumpur",
-    blurb: "The unglamorous logistics of running infra from a timezone nobody shares.",
-    tag: "Placeholder",
-    href: "#",
-  },
-  {
-    title: "Kubernetes for one person",
-    blurb: "Yes it is overkill. Here is why I keep it anyway.",
-    tag: "Placeholder",
-    href: "#",
-  },
-  {
-    title: "PDFs are a hostile format",
-    blurb: "Notes from parsing a few thousand bank statements.",
-    tag: "Placeholder",
-    href: "#",
-  },
-  {
-    title: "Charging money on day one",
-    blurb: "The free tier that never converted, and what replaced it.",
-    tag: "Placeholder",
-    href: "#",
+    external: true,
   },
 ]
 // --------------------------------------------------------------------------
@@ -148,31 +137,38 @@ export default function Home() {
             {PROFILE.name}
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">{PROFILE.tagline}</p>
+          <p className="mt-1 flex items-center gap-2 text-muted-foreground">
+            {PROFILE.location}
+            <FlagMy4x3 className="h-4 w-auto rounded-[2px]" />
+          </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
+              aria-label="GitHub"
               className="text-muted-foreground hover:text-foreground"
               href={`https://github.com/${PROFILE.github}`}
               rel="noopener noreferrer"
               target="_blank"
             >
-              GitHub
+              <SimpleIconsGithub className="h-5 w-5" />
             </a>
             <a
+              aria-label="LinkedIn"
               className="text-muted-foreground hover:text-foreground"
               href={PROFILE.linkedin}
               rel="noopener noreferrer"
               target="_blank"
             >
-              LinkedIn
+              <SimpleIconsLinkedin className="h-5 w-5" />
             </a>
             <a
+              aria-label="X"
               className="text-muted-foreground hover:text-foreground"
               href={PROFILE.x}
               rel="noopener noreferrer"
               target="_blank"
             >
-              X
+              <SimpleIconsX className="h-5 w-5" />
             </a>
           </div>
 
